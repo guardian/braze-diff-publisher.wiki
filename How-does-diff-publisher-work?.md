@@ -15,6 +15,9 @@ Example:
 
 ### Staging Tables
 
+Example:
+[[images/staging-tables.png]]
+
 
 /users/track
 /users/delete
