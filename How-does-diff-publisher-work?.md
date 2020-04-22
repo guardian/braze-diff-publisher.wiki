@@ -1,4 +1,4 @@
-Diff Publisher is part of the process of updating Braze with custom attributes.
+Diff Publisher is part of the process of populating Braze with custom attributes.
 * Braze Exporter fetches a snapshot of current attributes from Braze and writes to the Export table - typically a SQL database table.
 * Staging tables - again typically SQL DB tables - are populated with the attribute values, for each customer, that we want to see in Braze.
 * Diff Publisher compares the attributes in the Staging tables with the Export table and uploads the differences to Braze.
