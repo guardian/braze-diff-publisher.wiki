@@ -4,9 +4,7 @@ Diff Publisher forms part of the process of updating Braze with custom attribute
 * **Diff Publisher** compares the attributes in the Staging tables with the Export table and uploads the differences to Braze.
 [[images/diff-pub-overview.png]]
 
-Export Table
-
-Staging Tables
+### Export & Staging Tables
 
 /users/track
 /users/delete
