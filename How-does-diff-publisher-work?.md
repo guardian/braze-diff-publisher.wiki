@@ -26,7 +26,7 @@ If we had uploaded the above staging tables to Braze, the export table would loo
 [[images/export-table.png]]
 
 ### The Differ
-The Differ is the element of the diff publisher responsible for finding the differences between the Staging Table and Export Table for each Swimlane.
+The Differ element of the diff publisher is responsible for finding the differences between the Staging Table and Export Table for each Swimlane.
 
 It produces three lists of records for three types of differences:
 * Additions - these are records which exist in the Staging table, but not in the Export table, i.e. the external_id is not not found in the Export table.
@@ -36,9 +36,11 @@ It produces three lists of records for three types of differences:
 The Differ is designed as a "plug-in", so that the Diff Publisher can support multiple data backends.  At the time of writing we have an `AthenaDiffer` that compares the tables using Amazon Athena SQL queries.
 
 ### The Publisher
-Uses Braze API endpoints:
-/users/track - for additions and changes
-/users/delete - for deletions
+The Publisher element of the Diff Publisher is responsible for uploading the additions, changes and deletions to Braze.
+
+It uses the Braze API endpoints:
+* [/users/track](https://www.braze.com/docs/api/endpoints/user_data/post_user_track/) - for additions and changes
+* [/users/delete](https://www.braze.com/docs/api/endpoints/user_data/post_user_delete/) - for deletions
 
 ### Execution
 [[images/diff-pub-dynamic-execution.png]]
