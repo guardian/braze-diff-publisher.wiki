@@ -1,7 +1,7 @@
 Diff Publisher forms part of the process of updating Braze with custom attributes.
 * Braze Exporter fetches a snapshot of current attributes from Braze and writes to the Export table - typically a SQL database table.
 * Staging tables - again typically SQL DB tables - are populated with the attribute values, for each customer, that we want to see in Braze.
-* **Diff Publisher** compares the attributes in the Staging tables with the Export table and uploads the differences to Braze.
+* Diff Publisher compares the attributes in the Staging tables with the Export table and uploads the differences to Braze.
 [[images/diff-pub-overview.png]]
 
 ### Staging Tables
@@ -9,7 +9,7 @@ Diff Publisher supports one or more Staging tables that hold the customers and a
 * an `external_id` column (string), which should have a non-personally-identifiable unique value for each customer.
 * one or more attribute columns (number, string, boolean or array)
 
-In the example below we have three tables.  Table A contains two User Profile attributes and two custom attributes.  Tables B & C each contain two custom attributes.
+In the example below we have three tables.  Table A contains two [User Profile fields](https://www.braze.com/docs/api/objects_filters/user_attributes_object#braze-user-profile-fields) and two [Custom Attributes](https://www.braze.com/docs/api/objects_filters/user_attributes_object#custom-attribute-data-types).  Tables B & C each contain two custom attributes.
 [[images/staging-tables.png]]
 
 ### Export Table
