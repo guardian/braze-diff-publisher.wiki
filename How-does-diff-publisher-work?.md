@@ -4,19 +4,22 @@ Diff Publisher forms part of the process of updating Braze with custom attribute
 * **Diff Publisher** compares the attributes in the Staging tables with the Export table and uploads the differences to Braze.
 [[images/diff-pub-overview.png]]
 
+### Staging Tables
+Diff Publisher supports one or more Staging tables that hold the customers and attributes that we wish to publish to Braze.  Each table must have:
+* an `external_id` column (string), which should have a non-personally-identifiable unique value for each customer.
+* one or more attribute columns (number, string, boolean or array)
+
+In the example below we have three tables.  Table A contains two User Profile attributes and two custom attributes.  Tables B & C each contain two custom attributes.
+[[images/staging-tables.png]]
+
 ### Export Table
 Braze Exporter exports the User Attributes and Custom Attributes for every customer in Braze, see [Braze Documentation](https://www.braze.com/docs/api/objects_filters/user_attributes_object/), via the following steps:
 1. Braze Exporter calls the [/users/export/segment](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment/) Braze API endpoint to export attributes to an S3 Bucket in JSON format.
 1. Braze calls a callback endpoint in API Gateway when the export is complete.
 1. Braze Exporter converts the JSON files into the export database table.
 
-Example:
+If we had uploaded the above staging tables to Braze, the export table would look like the example below:
 [[images/export-table.png]]
-
-### Staging Tables
-
-Example:
-[[images/staging-tables.png]]
 
 
 /users/track
