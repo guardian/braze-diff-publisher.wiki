@@ -4,7 +4,20 @@ Diff Publisher forms part of the process of updating Braze with custom attribute
 * **Diff Publisher** compares the attributes in the Staging tables with the Export table and uploads the differences to Braze.
 [[images/diff-pub-overview.png]]
 
-### Export & Staging Tables
+### Export Table
+Braze Exporter exports the User Attributes and Custom Attributes for every customer in Braze, see [Braze Documentation](https://www.braze.com/docs/api/objects_filters/user_attributes_object/), via the following steps:
+1. Braze Exporter calls the [/users/export/segment](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment/) Braze API endpoint to export attributes to an S3 Bucket in JSON format.
+1. Braze calls a callback endpoint in API Gateway when the export is complete.
+1. Braze Exporter converts the JSON files into the export database table.
+
+Example:
+[[images/export-table.png]]
+
+### Staging Tables
+
+Example:
+[[images/staging-tables.png]]
+
 
 /users/track
 /users/delete
