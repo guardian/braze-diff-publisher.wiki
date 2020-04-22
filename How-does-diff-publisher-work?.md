@@ -12,6 +12,8 @@ Diff Publisher supports one or more Staging tables that hold the customers and a
 In the example below we have three tables.  Table A contains two [User Profile fields](https://www.braze.com/docs/api/objects_filters/user_attributes_object#braze-user-profile-fields) and two [Custom Attributes](https://www.braze.com/docs/api/objects_filters/user_attributes_object#custom-attribute-data-types).  Tables B & C each contain two custom attributes.
 [[images/staging-tables.png]]
 
+Having more than one Staging table allows Diff Publisher to be run as and when different data sources become available, rather than assembling multiple sources, which may have different landing times, in the same table.
+
 ### Export Table
 Braze Exporter exports the User Attributes and Custom Attributes for every customer in Braze, see [Braze Documentation](https://www.braze.com/docs/api/objects_filters/user_attributes_object/), via the following steps:
 1. Braze Exporter calls the [/users/export/segment](https://www.braze.com/docs/api/endpoints/export/user_data/post_users_segment/) Braze API endpoint to export attributes to an S3 Bucket in JSON format.
