@@ -36,7 +36,7 @@ If we had uploaded the above staging tables to Braze, the export table would loo
 [[images/export-table.png]]
 
 ### The Differ
-The Differ element of the diff publisher is responsible for finding the differences between the Staging Table and Export Table for each Swimlane.
+The Differ element of the diff publisher is responsible for finding the differences between the Staging Table and Export Table for each Swimlane, looking for export column names which match those of the staging table.
 
 It produces three lists of records for three types of differences:
 * Additions - these are records which exist in the Staging table, but not in the Export table, i.e. the external_id is not not found in the Export table.
