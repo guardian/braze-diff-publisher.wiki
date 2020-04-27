@@ -1,8 +1,27 @@
-Diff Publisher forms part of the process of updating Braze with custom attributes.
+Diff Publisher is part of the process of populating Braze with custom attributes.  Custom attributes allow us to store customer information that goes beyond standard contact details, such as details of a customer's subscriptions.  We use Braze's `external_id` field as the key to identify each customer.
+
+The procedure for populating Braze with the latest attributes is: 
 * Braze Exporter fetches a snapshot of current attributes from Braze and writes to the Export table - typically a SQL database table.
 * Staging tables - again typically SQL DB tables - are populated with the attribute values, for each customer, that we want to see in Braze.
-* **Diff Publisher** compares the attributes in the Staging tables with the Export table and uploads the differences to Braze.
+* Diff Publisher compares the attributes in the Staging tables with the Export table and uploads the differences to Braze.
 [[images/diff-pub-overview.png]]
+
+### Why not just upload everything each time and make the process much simpler?
+The advantage of identifying and uploading only the differences are:
+* Performance and cost of cloud services.  It would take much longer to upload all the custom attributes that we now have.  Apart from the inconvenient delay, our cloud provider would also charge us more in processing and data transfer fees.
+* Braze charges a fee for ['data points'](https://www.braze.com/docs/user_guide/onboarding_with_braze/data_points/#data-points).  An account has an initial allocation of data points and you can pay to add more.  Uploading the whole set of attributes every day, we were on track to use up the allocation.
+
+### Staging Tables
+Diff Publisher supports one or more Staging tables that hold the customers and attributes that we wish to publish to Braze.  Each table must have:
+* an `external_id` column (string), which should have a non-personally-identifiable unique value for each customer.
+* one or more attribute columns (number, string, boolean or array)
+
+In the example below we have three tables.  Table A contains two [User Profile fields](https://www.braze.com/docs/api/objects_filters/user_attributes_object#braze-user-profile-fields) and two [Custom Attributes](https://www.braze.com/docs/api/objects_filters/user_attributes_object#custom-attribute-data-types).  Tables B & C each contain two custom attributes.
+[[images/staging-tables.png]]
+
+Having more than one Staging table allows Diff Publisher to be run as and when different data sources become available.  We refer to the processing of each of these independent data sources as a Swimlane.
+
+Using Swimlanes allows diff publisher to tolerate faults and delays in individual data sources without affecting others.
 
 ### Export Table
 Braze Exporter exports the User Attributes and Custom Attributes for every customer in Braze, see [Braze Documentation](https://www.braze.com/docs/api/objects_filters/user_attributes_object/), via the following steps:
@@ -10,19 +29,25 @@ Braze Exporter exports the User Attributes and Custom Attributes for every custo
 1. Braze calls a callback endpoint in API Gateway when the export is complete.
 1. Braze Exporter converts the JSON files into the export database table.
 
-Example:
+If we had uploaded the above staging tables to Braze, the export table would look like the example below:
 [[images/export-table.png]]
 
-### Staging Tables
+### The Differ
+The Differ element of the diff publisher is responsible for finding the differences between the Staging Table and Export Table for each Swimlane.
 
-Example:
-[[images/staging-tables.png]]
+It produces three lists of records for three types of differences:
+* Additions - these are records which exist in the Staging table, but not in the Export table, i.e. the external_id is not not found in the Export table.
+* Changes - these are records where the external id exists in both the Staging and Export tables, but some of the attribute values are different.
+* Deletions - these are records which exist in the Export table, but not in the Staging table, i.e. the external_id is not not found in the Staging table.
 
+The Differ is designed as a "plug-in", so that the Diff Publisher can support multiple data backends.  At the time of writing we have an `AthenaDiffer` that compares the tables using Amazon Athena SQL queries.
 
-/users/track
-/users/delete
+### The Publisher
+The Publisher element of the Diff Publisher is responsible for uploading the additions, changes and deletions to Braze.
 
-Swimlanes - different data available at different times
+It uses the Braze API endpoints:
+* [/users/track](https://www.braze.com/docs/api/endpoints/user_data/post_user_track/) - for additions and changes
+* [/users/delete](https://www.braze.com/docs/api/endpoints/user_data/post_user_delete/) - for deletions
 
-Dynamic Execution
+### Execution
 [[images/diff-pub-dynamic-execution.png]]

@@ -6,3 +6,6 @@ Braze doesn't include a Data Management Platform and has been developed around a
 
 # What does it actually do?
 The braze-diff-publisher runs at regular intervals, comparing the [custom attributes](https://www.braze.com/docs/user_guide/data_and_analytics/custom_data/custom_attributes/) in our Braze App Groups with those in our SCV and uploading the differences to Braze.  Essentially it makes our view of Guardian customers in Braze match the latest data we have, so that we can communicate more accurately and effectively with our customers. 
+
+# How does it work?
+[Read more...](How-does-diff-publisher-work%3F)
