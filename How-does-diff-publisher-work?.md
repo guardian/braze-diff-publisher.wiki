@@ -1,8 +1,15 @@
-Diff Publisher is part of the process of populating Braze with custom attributes.
+Diff Publisher is part of the process of populating Braze with custom attributes.  Custom attributes allow us to store customer information that goes beyond standard contact details, such as details of a customer's subscriptions.  We use Braze's `external_id` field as the key to identify each customer.
+
+The procedure for populating Braze with the latest attributes is: 
 * Braze Exporter fetches a snapshot of current attributes from Braze and writes to the Export table - typically a SQL database table.
 * Staging tables - again typically SQL DB tables - are populated with the attribute values, for each customer, that we want to see in Braze.
 * Diff Publisher compares the attributes in the Staging tables with the Export table and uploads the differences to Braze.
 [[images/diff-pub-overview.png]]
+
+### Why not just upload everything each time and make the process much simpler?
+The advantage of identifying and uploading only the differences are:
+* Performance and cost of cloud services.  It would take much longer to upload all the custom attributes that we now have.  Apart from the inconvenient delay, our cloud provider would also charge us more in processing and data transfer fees.
+* Braze charges a fee for ['data points'](https://www.braze.com/docs/user_guide/onboarding_with_braze/data_points/#data-points).  An account has an initial allocation of data points and you can pay to add more.  Uploading the whole set of attributes every day, we were on track to use up the allocation.
 
 ### Staging Tables
 Diff Publisher supports one or more Staging tables that hold the customers and attributes that we wish to publish to Braze.  Each table must have:
