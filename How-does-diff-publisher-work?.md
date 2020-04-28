@@ -55,4 +55,16 @@ It uses the Braze API endpoints:
 * [/users/delete](https://www.braze.com/docs/api/endpoints/user_data/post_user_delete/) - for deletions
 
 ### Execution
+The Diff Publisher implementation in AWS uses the Step Function service to execute a State Machine.  Execution is broken into steps because updating Braze daily, even for a single Swimlane, can take longer than the AWS Lambda execution limit of 15 minutes.
+
+The first step is the Discrepancies Check, which counts the differences between what is in Braze and the Staging Table(s).  This step can be configured to check all Swimlanes or just one.  It reports, for each requested Swimlane, the number of additions, changes and deletions.
+
 [[images/diff-pub-dynamic-execution.png]]
+
+The next step is to schedule a 'batch' of Lambdas to run for each swimlane that requires additions, changes or deletions to be made.  The batching strategy ensure that any Lambdas called will run for less than 15 minutes and that the whole process complete within 15-20 minutes irrespective of the number of changes.
+
+Each batch of lambdas, representing one swimlane, is made up of one or more 'pages' of updates.  Where the number of updates is large and likely to exceed the 15 minute limit, the staging table is split into 'pages' that can be processed individually by multiple lambdas in parallel.
+
+In the diagram above, the Identity and Contributions swimlanes have fewer updates, so they can be updated using one Lambda call each.  The Web Behaviour swimlanes has a large number of updates, so the data is split into three pages and three lambda calls are made.
+
+Once the execution has been planned for all required swimlanes, the Lambdas are all called at the same time, but may not execute immediately.  In the state machine there is a configurable limit on how many Lambdas can be run in parallel (currently set to 4).  This is important to protect the database backend from being overloaded.  Rather like a thread pool, Lambdas will be put in a queue if this limit is reached and wait for an available slot.
