@@ -26,7 +26,7 @@ Having more than one Staging table allows Diff Publisher to be run as and when d
 
 Using Swimlanes allows diff publisher to tolerate faults and delays in individual data sources without affecting others.  For example imagine that Staging Table B depends on data source X which is available at 2am, and Staging Table C depends on data source Y, which is available at 3am.
 
-Table B can be created as soon as X is available at 2am and the diff publisher for Swimlane B could run immediately after that.  If source Y were late, or failed, it would not affect Swimlane B.  However, if B & C were combined into the one table, the writing process would have to wait until 3am when both X and Y are available.  Also, faults in either source would prevent the combined table being written.  
+Table B can be created as soon as X is available at 2am and the diff publisher for Swimlane B could run immediately after that.  If source Y were late, or failed, it would not affect Swimlane B.  However, if B & C were combined into the one table, the writing process could not start until 3am when both X and Y are available.  Also, faults in either source would prevent the combined table being written.  
 
 ### Export Table
 Braze Exporter exports the User Attributes and Custom Attributes for every customer in Braze, see [Braze Documentation](https://www.braze.com/docs/api/objects_filters/user_attributes_object/), via the following steps:
